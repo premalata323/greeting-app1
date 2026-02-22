@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting App - Test Suite</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        #testResults {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            z-index: 1000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        #testResults h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        #testResults ul {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        #testResults li {
+            font-size: 14px;
+        }
+        .test-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 30px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+        .test-button:hover {
+            background: #059669;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1 class="app-title">Welcome</h1>
+            <label for="nameInput" class="input-label">Enter your Name</label>
+            <input 
+                type="text" 
+                id="nameInput" 
+                class="name-input" 
+                placeholder="Type your name here"
+                autocomplete="off"
+            >
+            <button id="greetBtn" class="greet-button">Greet</button>
+            <div id="greetingDisplay" class="greeting-display"></div>
+        </div>
+    </div>
+
+    <!-- Animation containers -->
+    <div id="confettiContainer" class="animation-container confetti-container"></div>
+    <div id="partyPopperContainer" class="animation-container party-popper-container"></div>
+    <div id="glowingBurstContainer" class="animation-container glowing-burst-container"></div>
+
+    <!-- Test Results Panel -->
+    <div id="testResults">
+        <h3>Test Results</h3>
+        <p>Click "Run Tests" to start...</p>
+    </div>
+
+    <!-- Run Tests Button -->
+    <button class="test-button" onclick="runAllTests()">Run Tests</button>
+
+    <script src="animations.js"></script>
+    <script src="app.js"></script>
+    <script src="tests.js"></script>
+    <script>
+        // Auto-run tests after page loads
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                runAllTests();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
